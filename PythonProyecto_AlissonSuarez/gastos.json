@@ -1,0 +1,14 @@
+[
+    {
+        "monto": 94959.0,
+        "categoria": "comida",
+        "descripcion": "perro",
+        "fecha": "2026-01-22"
+    },
+    {
+        "monto": 98000.0,
+        "categoria": "ropa",
+        "descripcion": "tennis",
+        "fecha": "2026-01-22"
+    }
+]

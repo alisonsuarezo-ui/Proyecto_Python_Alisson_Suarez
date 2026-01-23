@@ -54,5 +54,5 @@ def menu_principal():
 
 
 # Ejecutar el programa
-if __name__ == "__main__":
+if __name__ == "__main__": #Ejecuta desde el menu
     menu_principal()

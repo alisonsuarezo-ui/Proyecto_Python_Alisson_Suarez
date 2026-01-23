@@ -33,7 +33,7 @@ def generar_reporte_gastos():
         except Exception as e:
             print(f"\nOcurrio un error: {e}")
         
-        if opcion in ["1", "2", "3"]:
+        if opcion in ["1", "2", "3"]: #Enter para las opciones 123 porque queremos continuar usandolas
             input("\nPresione ENTER para continuar...")
 
 
@@ -42,8 +42,8 @@ def crear_reporte_diario():
     gastos = utilidades.cargar_gastos()
     fecha_hoy = datetime.now().strftime("%Y-%m-%d")
     
-    gastos_filtrados = []
-    for gasto in gastos:
+    gastos_filtrados = [] #Aqui agregamos los gastos en una lista
+    for gasto in gastos: 
         if gasto['fecha'] == fecha_hoy:
             gastos_filtrados.append(gasto)
     
@@ -57,12 +57,12 @@ def crear_reporte_semanal():
     fecha_hace_7_dias = (fecha_hoy - timedelta(days=7)).strftime("%Y-%m-%d")
     fecha_hoy_str = fecha_hoy.strftime("%Y-%m-%d")
     
-    gastos_filtrados = []
+    gastos_filtrados = [] #Gastos guardados para volver a usarlos
     for gasto in gastos:
-        if fecha_hace_7_dias <= gasto['fecha'] <= fecha_hoy_str:
+        if fecha_hace_7_dias <= gasto['fecha'] <= fecha_hoy_str: #linea para saber los gastos dependiendo de la fecha
             gastos_filtrados.append(gasto)
     
-    nombre_periodo = f"{fecha_hace_7_dias}_al_{fecha_hoy_str}"
+    nombre_periodo = f"{fecha_hace_7_dias}_al_{fecha_hoy_str}" #Periodo de tiempo (de que dia a q dia va)
     procesar_reporte("semanal", nombre_periodo, gastos_filtrados)
 
 

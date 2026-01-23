@@ -49,7 +49,7 @@ def ver_todos_los_gastos():
     print("=============================================\n")
     
     total = 0
-    for i, gasto in enumerate(gastos, 1): #
+    for i, gasto in enumerate(gastos, 1): #Funcion para el total de todos los gastos
         print(f"Gasto #{i}")
         print(f"  Fecha: {gasto['fecha']}")
         print(f"  Categoria: {gasto['categoria']}")
@@ -85,8 +85,8 @@ def filtrar_por_categoria():
     print(f"     GASTOS - Categoria: {categoria_buscar}")
     print("=============================================\n")
     
-    total = 0
-    for i, gasto in enumerate(gastos_filtrados, 1):
+    total = 0 #Calcula el total de lo que esta guardado en el json
+    for i, gasto in enumerate(gastos_filtrados, 1): #recorre una lista de gastos y los muestra en pantalla
         print(f"Gasto #{i}")
         print(f"  Fecha: {gasto['fecha']}")
         print(f"  Monto: ${gasto['monto']:,.2f}")
@@ -104,7 +104,7 @@ def filtrar_por_fechas():
     
     if len(gastos) == 0:
         print("\nNo hay gastos registrados")
-        return
+        return # Retorna al menu 
     
     print("\nIngrese el rango de fechas (formato YYYY-MM-DD):")
     

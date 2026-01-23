@@ -56,20 +56,20 @@ def calcular_semanal():
     fecha_hace_7_dias = (fecha_hoy - timedelta(days=7)).strftime("%Y-%m-%d")
     fecha_hoy_str = fecha_hoy.strftime("%Y-%m-%d")
     
-    gastos_semana = []
+    gastos_semana = [] #Funcion SOLO para gastos semanales
     for gasto in gastos:
         if fecha_hace_7_dias <= gasto['fecha'] <= fecha_hoy_str:
             gastos_semana.append(gasto)
     
-    periodo = f"{fecha_hace_7_dias} al {fecha_hoy_str}"
+    periodo = f"{fecha_hace_7_dias} al {fecha_hoy_str}" #convierte en texto y nos da el periodo entre las fechas
     mostrar_resultado("SEMANAL", periodo, gastos_semana)
 
 
 def calcular_mensual():
     # Calcula el total de gastos de los ultimos 30 dias
-    gastos = utilidades.cargar_gastos()
+    gastos = utilidades.cargar_gastos() #Define cada rango que vamos a necesitar (diario-semanal-mensual)
     fecha_hoy = datetime.now()
-    fecha_hace_30_dias = (fecha_hoy - timedelta(days=30)).strftime("%Y-%m-%d")
+    fecha_hace_30_dias = (fecha_hoy - timedelta(days=30)).strftime("%Y-%m-%d")#Timedelta para calcular el periodo
     fecha_hoy_str = fecha_hoy.strftime("%Y-%m-%d")
     
     gastos_mes = []
@@ -77,12 +77,12 @@ def calcular_mensual():
         if fecha_hace_30_dias <= gasto['fecha'] <= fecha_hoy_str:
             gastos_mes.append(gasto)
     
-    periodo = f"{fecha_hace_30_dias} al {fecha_hoy_str}"
+    periodo = f"{fecha_hace_30_dias} al {fecha_hoy_str}" 
     mostrar_resultado("MENSUAL", periodo, gastos_mes)
 
 
 def mostrar_resultado(tipo, periodo, gastos_filtrados):
-    # Muestra el resultado del calculo con desglose por categoria
+    # Muestra el resultado del calculo con detalles por categoria
     print("\n=============================================")
     print(f"       TOTAL {tipo}")
     print("=============================================")
